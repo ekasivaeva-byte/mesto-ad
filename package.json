@@ -1,0 +1,26 @@
+{
+  "name": "mesto-ad",
+  "version": "1.0.0",
+  "description": "Стартовый набор для выполнения проектной работы Место",
+  "main": "vite.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ekasivaeva-byte/mesto-ad.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ekasivaeva-byte/mesto-ad/issues"
+  },
+  "homepage": "https://github.com/ekasivaeva-byte/mesto-ad#readme",
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}
