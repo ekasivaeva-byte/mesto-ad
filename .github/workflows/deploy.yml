@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - mesto_2
   workflow_dispatch:
 
 jobs:
