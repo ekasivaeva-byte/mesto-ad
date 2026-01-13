@@ -1,15 +1,15 @@
-const showInputError = (formElement, inputElement, errorMessage, settings) => {
-  const errorElement = formElement.querySelector(`#${inputElement.id}-error`);
+const showInputError = (formElement, inputElement, errorMessage, settings) => { //форма, что ввели, текст ошибки,
+  const errorElement = formElement.querySelector(`#${inputElement.id}-error`); //ошибка конкретного поля
   inputElement.classList.add(settings.inputErrorClass);
-  errorElement.textContent = errorMessage;
-  errorElement.classList.add(settings.errorClass);
+  errorElement.textContent = errorMessage; //текст ошибки
+  errorElement.classList.add(settings.errorClass); // показываем сообщение об ошибке
 };
 
 const hideInputError = (formElement, inputElement, settings) => {
   const errorElement = formElement.querySelector(`#${inputElement.id}-error`);
   inputElement.classList.remove(settings.inputErrorClass);
-  errorElement.textContent = '';
-  errorElement.classList.remove(settings.errorClass);
+  errorElement.textContent = ''; // очистим ошибку
+  errorElement.classList.remove(settings.errorClass); // скрываем сообщение об ошибке
 };
 
 const checkInputValidity = (formElement, inputElement, settings) => {
@@ -24,7 +24,7 @@ const checkInputValidity = (formElement, inputElement, settings) => {
   }
 };
 
-const hasInvalidInput = (inputList) => {
+const hasInvalidInput = (inputList) => { 
   return inputList.some((inputElement) => {
     return !inputElement.validity.valid;
   });
@@ -40,7 +40,7 @@ const enableSubmitButton = (buttonElement, settings) => {
   buttonElement.disabled = false;
 };
 
-const toggleButtonState = (inputList, buttonElement, settings) => {
+const toggleButtonState = (inputList, buttonElement, settings) => { //включает или отключает кнопку формы
   if (hasInvalidInput(inputList)) {
     disableSubmitButton(buttonElement, settings);
   } else {
@@ -49,11 +49,14 @@ const toggleButtonState = (inputList, buttonElement, settings) => {
 };
 
 const setEventListeners = (formElement, settings) => {
+  // находим все поля внутри формы,
+  // сделаем из них массив методом Array.from
   const inputList = Array.from(formElement.querySelectorAll(settings.inputSelector));
   const buttonElement = formElement.querySelector(settings.submitButtonSelector);
   
   toggleButtonState(inputList, buttonElement, settings);
-  
+
+  // обойдём все элементы полученной коллекции
   inputList.forEach((inputElement) => {
     inputElement.addEventListener('input', () => {
       checkInputValidity(formElement, inputElement, settings);
@@ -62,7 +65,7 @@ const setEventListeners = (formElement, settings) => {
   });
 };
 
-export const clearValidation = (formElement, settings) => {
+export const clearValidation = (formElement, settings) => { //очищает ошибки валидации формы и делает кнопку неактивной
   const inputList = Array.from(formElement.querySelectorAll(settings.inputSelector));
   const buttonElement = formElement.querySelector(settings.submitButtonSelector);
   
@@ -75,7 +78,7 @@ export const clearValidation = (formElement, settings) => {
   formElement.reset();
 };
 
-export const enableValidation = (settings) => {
+export const enableValidation = (settings) => { //добавление обработчиков всем формам
   const formList = Array.from(document.querySelectorAll(settings.formSelector));
   
   formList.forEach((formElement) => {
